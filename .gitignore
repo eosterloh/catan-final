@@ -2,3 +2,4 @@
 __pycache__/
 /application/__pycache__/
 application/heuristic/train_data.npz
+# https://github.com/eosterloh/catan-final/releases/download/data/train_data.npz

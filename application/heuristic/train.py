@@ -14,6 +14,7 @@ from catanatron.players.value import ValueFunctionPlayer
 
 from model import feature_names, MODEL_PATH, SCALER_PATH, MyPlayer, play_game
 
+DATA_URL = "https://github.com/eosterloh/catan-final/releases/download/data/train_data.npz"
 DATA_PATH = os.path.join(os.path.dirname(__file__), "train_data.npz")
 
 
@@ -127,6 +128,9 @@ def self_play(model, scaler, rounds=4, games_per_round=20):
       model.save(MODEL_PATH)
       print("saved")
 
+
+if not os.path.exists(DATA_PATH):
+  raise SystemExit(DATA_URL)
 
 d = np.load(DATA_PATH)
 model, scaler = pretrain(d["X"], d["y"], epochs=6, batch_size=4096)
